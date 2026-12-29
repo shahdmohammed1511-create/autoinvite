@@ -174,7 +174,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased overflow-x-hidden">
-  <main class="relative min-h-[884px] min-h-dvh w-full max-w-md mx-auto overflow-x-hidden flex flex-col gap-gutter-md px-3 min-[375px]:px-page-margin py-gutter-md sm:py-gutter-lg bg-light-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <main class="relative min-h-[884px] min-h-dvh w-full max-w-lg mx-auto overflow-x-hidden flex flex-col gap-gutter-md px-3 min-[375px]:px-page-margin py-gutter-md sm:py-gutter-lg bg-light-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
     <div class="paper-grain-overlay pointer-events-none absolute inset-0 z-0" aria-hidden="true"></div>
 
     <!-- 1. Groom Quick Automation Control Panel -->
@@ -209,15 +209,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </label>
       </div>
 
-      <!-- Image Size Selector: Default WhatsApp Chat (4:5) & Story/Status (9:16) -->
+      <!-- Image Size Selector: Default WhatsApp Banner (1200x630), Chat Portrait (4:5) & Story (9:16) -->
       <div class="flex flex-col gap-1.5">
         <span class="font-label text-label-sm text-light-on-surface-variant">مقاس صورة الدعوة</span>
-        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-full border border-light-outline-variant/80 bg-light-surface-container-low" role="group" aria-label="مقاس صورة الدعوة">
-          <button type="button" data-format="wa" aria-pressed="true" class="format-btn min-h-9 px-2.5 py-1.5 rounded-full font-label text-label-sm transition-colors bg-light-primary text-light-on-primary shadow-sm whitespace-nowrap">
-            محادثة واتساب (4:5)
+        <div class="grid grid-cols-3 gap-1 p-1 rounded-full border border-light-outline-variant/80 bg-light-surface-container-low" role="group" aria-label="مقاس صورة الدعوة">
+          <button type="button" data-format="og" aria-pressed="true" class="format-btn min-h-9 px-2 py-1.5 rounded-full font-label text-label-sm transition-colors bg-light-primary text-light-on-primary shadow-sm whitespace-nowrap">
+            بنر واتساب
           </button>
-          <button type="button" data-format="story" aria-pressed="false" class="format-btn min-h-9 px-2.5 py-1.5 rounded-full font-label text-label-sm transition-colors text-light-on-surface-variant hover:text-light-primary whitespace-nowrap">
-            حالة / ستوري (9:16)
+          <button type="button" data-format="wa" aria-pressed="false" class="format-btn min-h-9 px-2 py-1.5 rounded-full font-label text-label-sm transition-colors text-light-on-surface-variant hover:text-light-primary whitespace-nowrap">
+            رأسي 4:5
+          </button>
+          <button type="button" data-format="story" aria-pressed="false" class="format-btn min-h-9 px-2 py-1.5 rounded-full font-label text-label-sm transition-colors text-light-on-surface-variant hover:text-light-primary whitespace-nowrap">
+            ستوري 9:16
           </button>
         </div>
       </div>
@@ -244,21 +247,33 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <p id="action-status" class="hidden text-center font-label text-label-sm text-light-primary pt-1" role="status" aria-live="polite"></p>
       </div>
 
-      <!-- WhatsApp Message Preview (No Greeting / No Hijri Date) -->
-      <details class="border-t border-light-outline-variant/60 pt-gutter-sm">
+      <!-- Editable WhatsApp Message Template (No Greeting / No Hijri Date by default) -->
+      <details open class="border-t border-light-outline-variant/60 pt-gutter-sm">
         <summary class="cursor-pointer list-none flex items-center justify-between gap-2 font-label text-label-sm min-[375px]:text-label-md text-light-primary min-h-9">
           <span class="inline-flex items-center gap-1.5 min-w-0">
-            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">chat</span>
-            <span>معاينة ونسخ رسالة الواتساب</span>
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">edit_note</span>
+            <span>تعديل محتوى رسالة الواتساب</span>
           </span>
           <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">expand_more</span>
         </summary>
-        <div class="mt-gutter-sm flex flex-col gap-gutter-xs">
-          <pre id="wa-message-preview" class="w-full whitespace-pre-wrap break-words rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 font-body text-body-md leading-relaxed text-light-on-surface text-right"></pre>
-          <button id="copy-msg-btn" type="button" class="w-full min-h-10 inline-flex items-center justify-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-4 py-2 font-label text-label-md text-light-on-surface transition-colors hover:bg-light-secondary-container">
-            <span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">content_copy</span>
-            <span>نسخ الرسالة فقط</span>
-          </button>
+        <div class="mt-gutter-sm flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="font-body text-[12px] text-light-on-surface-variant">اكتب <code dir="ltr" class="px-1.5 py-0.5 rounded bg-light-secondary-container text-light-primary font-mono text-[11px]">{name}</code> مكان اسم المدعو</span>
+            <button id="insert-name-tag-btn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-light-outline-variant bg-light-surface text-[11px] font-label text-light-primary hover:bg-light-secondary-container transition-colors">
+              <span>+ إدراج الاسم</span>
+            </button>
+          </div>
+          <textarea id="wa-message-input" rows="6" class="w-full min-w-0 rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 font-body text-body-md leading-relaxed text-light-on-surface text-right focus:border-light-primary focus:ring-light-primary"></textarea>
+          <div class="grid grid-cols-2 gap-gutter-xs">
+            <button id="copy-msg-btn" type="button" class="min-w-0 min-h-10 inline-flex items-center justify-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-2 font-label text-label-sm text-light-on-surface transition-colors hover:bg-light-secondary-container whitespace-nowrap">
+              <span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">content_copy</span>
+              <span>نسخ الرسالة</span>
+            </button>
+            <button id="reset-msg-btn" type="button" class="min-w-0 min-h-10 inline-flex items-center justify-center gap-1.5 rounded-full border border-light-outline-variant/80 bg-light-surface px-3 py-2 font-label text-label-sm text-light-on-surface-variant transition-colors hover:bg-light-secondary-container hover:text-light-primary whitespace-nowrap">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">restart_alt</span>
+              <span>استعادة الافتراضي</span>
+            </button>
+          </div>
         </div>
       </details>
 
@@ -292,7 +307,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
 
     <article id="wa-card-preview" class="relative z-10 w-full rounded-xl border border-light-outline-variant gold-card-hint bg-light-surface overflow-hidden shadow-lg">
-      <div id="wa-preview-frame" class="relative w-full aspect-[4/5] bg-light-surface transition-all duration-200">
+      <div id="wa-preview-frame" class="relative w-full aspect-[1200/630] bg-light-surface transition-all duration-200">
         <img id="wa-live-preview-img" alt="معاينة صورة دعوة عقد قران شريف وآلاء" class="w-full h-full object-contain block">
         <div id="wa-preview-loading" class="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-light-surface/95 text-light-on-surface-variant">
           <span class="material-symbols-outlined text-headline-md text-light-primary animate-pulse" aria-hidden="true">auto_awesome</span>
@@ -390,8 +405,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </article>
 
-    <!-- Hidden High-Resolution Export Canvas (1080x1350 WhatsApp Chat 4:5 default, or 1080x1920 Story 9:16) -->
-    <canvas id="wa-export-canvas" width="1080" height="1350" class="hidden" aria-hidden="true"></canvas>
+    <!-- Hidden High-Resolution Export Canvas (1200x630 WhatsApp Banner default, 1080x1350 4:5, or 1080x1920 9:16) -->
+    <canvas id="wa-export-canvas" width="1200" height="630" class="hidden" aria-hidden="true"></canvas>
   </main>
 
   <script>
@@ -402,7 +417,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var previewName = document.getElementById('preview-guest-name');
       var livePreviewImg = document.getElementById('wa-live-preview-img');
       var previewLoading = document.getElementById('wa-preview-loading');
-      var messagePreviewEl = document.getElementById('wa-message-preview');
+      var messageInputEl = document.getElementById('wa-message-input');
+      var insertNameTagBtn = document.getElementById('insert-name-tag-btn');
+      var resetMsgBtn = document.getElementById('reset-msg-btn');
       var downloadBtn = document.getElementById('download-png-btn');
       var copyBtn = document.getElementById('copy-png-btn');
       var copyMsgBtn = document.getElementById('copy-msg-btn');
@@ -414,13 +431,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var statusEl = document.getElementById('action-status');
       var exportCanvas = document.getElementById('wa-export-canvas');
 
-      var currentFormat = 'wa'; // 'wa' (1080x1350, 4:5 WhatsApp chat default) | 'story' (1080x1920, 9:16 Status/Story)
+      var MSG_STORAGE_KEY = 'wa_invite_custom_msg_v1';
+      var DEFAULT_MESSAGE_TEMPLATE =
+        '{name}\n' +
+        'يسعدنا ويشرفنا دعوتكم لحضور عقد قران شريف وآلاء\n' +
+        'يوم الثلاثاء ١٩ / ١ / ٢٠٢٧ عقب صلاة العشاء\n' +
+        '📍 الموقع: مسجد محمد فريد خميس\n' +
+        'https://maps.google.com/?q=7QH4%2B8HM+%D8%A7%D9%84%D8%B9%D8%A7%D8%B4%D8%B1+%D9%85%D9%86+%D8%B1%D9%85%D8%B6%D8%A7%D9%86\n' +
+        'بحضوركم يتم لنا الفرح والسرور 🤍';
+
+      var currentFormat = 'og'; // 'og' (1200x630 banner default) | 'wa' (1080x1350, 4:5) | 'story' (1080x1920, 9:16)
       var assetCache = {};
       var paperPatternTile = null;
       var tintedBlessingCanvas = null;
       var previewDebounceTimer = null;
       var lastPreviewObjectUrl = null;
       var renderVersion = 0;
+
+      // Load saved custom message template (if any)
+      if (messageInputEl) {
+        var savedTemplate = null;
+        try { savedTemplate = localStorage.getItem(MSG_STORAGE_KEY); } catch (e) {}
+        messageInputEl.value = (savedTemplate !== null && savedTemplate.trim() !== '') ? savedTemplate : DEFAULT_MESSAGE_TEMPLATE;
+      }
 
       function getFullGuestName() {
         var prefix = (prefixInput.value || '').trim();
@@ -437,12 +470,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       function buildWhatsAppMessage(guest) {
-        return guest +
-          '\nيسعدنا ويشرفنا دعوتكم لحضور عقد قران شريف وآلاء' +
-          '\nيوم الثلاثاء ١٩ / ١ / ٢٠٢٧ عقب صلاة العشاء' +
-          '\n📍 الموقع: مسجد محمد فريد خميس' +
-          '\nhttps://maps.google.com/?q=7QH4%2B8HM+%D8%A7%D9%84%D8%B9%D8%A7%D8%B4%D8%B1+%D9%85%D9%86+%D8%B1%D9%85%D8%B6%D8%A7%D9%86' +
-          '\nبحضوركم يتم لنا الفرح والسرور 🤍';
+        var template = (messageInputEl && typeof messageInputEl.value === 'string')
+          ? messageInputEl.value
+          : DEFAULT_MESSAGE_TEMPLATE;
+        return template.replace(/\{name\}/g, guest);
+      }
+
+      function saveMessageTemplate() {
+        if (!messageInputEl) return;
+        try { localStorage.setItem(MSG_STORAGE_KEY, messageInputEl.value); } catch (e) {}
       }
 
       function showStatus(msg) {
@@ -457,7 +493,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       function updatePreview() {
         var guest = getFullGuestName();
         if (previewName) previewName.textContent = guest;
-        if (messagePreviewEl) messagePreviewEl.textContent = buildWhatsAppMessage(guest);
         clearTimeout(previewDebounceTimer);
         previewDebounceTimer = setTimeout(function () {
           refreshLiveCardPreview(guest);
@@ -466,6 +501,31 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       prefixInput.addEventListener('input', updatePreview);
       nameInput.addEventListener('input', updatePreview);
+
+      if (messageInputEl) {
+        messageInputEl.addEventListener('input', saveMessageTemplate);
+      }
+
+      if (insertNameTagBtn && messageInputEl) {
+        insertNameTagBtn.addEventListener('click', function () {
+          var start = messageInputEl.selectionStart || 0;
+          var end = messageInputEl.selectionEnd || 0;
+          var val = messageInputEl.value || '';
+          messageInputEl.value = val.slice(0, start) + '{name}' + val.slice(end);
+          messageInputEl.focus();
+          messageInputEl.selectionStart = messageInputEl.selectionEnd = start + 6;
+          saveMessageTemplate();
+          showStatus('تم إدراج {name} — سيتم استبداله تلقائيًا باسم المدعو');
+        });
+      }
+
+      if (resetMsgBtn && messageInputEl) {
+        resetMsgBtn.addEventListener('click', function () {
+          messageInputEl.value = DEFAULT_MESSAGE_TEMPLATE;
+          saveMessageTemplate();
+          showStatus('تمت استعادة نص الرسالة الافتراضي');
+        });
+      }
 
       formatBtns.forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -481,6 +541,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             b.classList.toggle('text-light-on-surface-variant', !active);
           });
           if (previewFrame) {
+            previewFrame.classList.toggle('aspect-[1200/630]', currentFormat === 'og');
             previewFrame.classList.toggle('aspect-[4/5]', currentFormat === 'wa');
             previewFrame.classList.toggle('aspect-[9/16]', currentFormat === 'story');
           }
@@ -1428,13 +1489,258 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
       }
 
+      // Polished Horizontal 1200x630 WhatsApp Banner (based on whatsapp-preview-v2.jpg with live guest name!)
+      function drawHorizontalOgLayout(ctx, assets, guestFullName) {
+        var W = 1200;
+        var H = 630;
+        ctx.fillStyle = '#F8F4EC';
+        ctx.fillRect(0, 0, W, H);
+
+        // Subtle warm cotton-paper grain
+        var grainPattern = ctx.createPattern(getPaperGrainTile(), 'repeat');
+        if (grainPattern) {
+          ctx.fillStyle = grainPattern;
+          ctx.fillRect(0, 0, W, H);
+        }
+
+        // Soft radial warm vignette
+        var bgVig = ctx.createRadialGradient(W * 0.45, H * 0.5, 90, W * 0.5, H * 0.5, W * 0.68);
+        bgVig.addColorStop(0, 'rgba(255, 253, 248, 0.46)');
+        bgVig.addColorStop(0.68, 'rgba(248, 244, 236, 0.0)');
+        bgVig.addColorStop(1, 'rgba(186, 166, 134, 0.22)');
+        ctx.fillStyle = bgVig;
+        ctx.fillRect(0, 0, W, H);
+
+        // Crisp double antique-gold outer frame with delicate corner diamonds
+        var fi = 24;
+        var fi2 = 32;
+        ctx.save();
+        drawRoundedRect(ctx, fi, fi, W - fi * 2, H - fi * 2, 6);
+        ctx.strokeStyle = 'rgba(182, 138, 58, 0.52)';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        drawRoundedRect(ctx, fi2, fi2, W - fi2 * 2, H - fi2 * 2, 4);
+        ctx.strokeStyle = 'rgba(201, 162, 77, 0.30)';
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+
+        // Corner accent stars (matching whatsapp-preview-v2.jpg signature touch)
+        var corners = [[fi2, fi2], [W - fi2, fi2], [fi2, H - fi2], [W - fi2, H - fi2]];
+        for (var c = 0; c < corners.length; c++) {
+          drawDiamond(ctx, corners[c][0], corners[c][1], 4.2, 4.2, '#B68A3A');
+        }
+        ctx.restore();
+
+        // Signature bottom-left velvet burgundy rose (sized cleanly clear of venue pill!)
+        if (assets.roseCorner) {
+          var botW = 166;
+          var botH = Math.round(botW * (assets.roseCorner.height / assets.roseCorner.width));
+          ctx.save();
+          ctx.translate(0, H);
+          ctx.scale(1, -1);
+          ctx.drawImage(assets.roseCorner, 0, 0, botW, botH);
+          ctx.restore();
+
+          // Delicate smaller top-left rose accent for effortless diagonal balance
+          var topW = 112;
+          var topH = Math.round(topW * (assets.roseCorner.height / assets.roseCorner.width));
+          ctx.save();
+          ctx.globalAlpha = 0.92;
+          ctx.drawImage(assets.roseCorner, 0, 0, topW, topH);
+          ctx.restore();
+        }
+
+        // RIGHT Column: Centered Full-Height Double-Gold Pointed Arch with Crisp Watercolor Couple
+        var aw = 404;
+        var ah = 502;
+        var ax = 720;
+        var ay = Math.round((H - ah) / 2); // Exact 64px top & 64px bottom symmetry!
+        var sRatio = 0.255;
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(74, 44, 29, 0.055)';
+        ctx.shadowBlur = 18;
+        ctx.shadowOffsetY = 6;
+        drawPointedArchPath(ctx, ax, ay, aw, ah, 0, sRatio);
+        ctx.fillStyle = '#FCF9F3';
+        ctx.fill();
+        ctx.restore();
+
+        ctx.save();
+        drawPointedArchPath(ctx, ax, ay, aw, ah, 10, sRatio);
+        ctx.clip();
+
+        var archBg = ctx.createLinearGradient(0, ay, 0, ay + ah);
+        archBg.addColorStop(0, '#FBF7EF');
+        archBg.addColorStop(0.5, '#FCF9F3');
+        archBg.addColorStop(1, '#F6EFE3');
+        ctx.fillStyle = archBg;
+        ctx.fillRect(ax, ay, aw, ah);
+
+        if (assets.couple) {
+          var fCouple = getFeatheredCoupleCanvas(assets.couple);
+          var cTargetH = 420;
+          var cTargetW = Math.round(cTargetH * (fCouple.width / fCouple.height));
+          var cX = Math.round(ax + aw / 2 - cTargetW / 2);
+          var cY = ay + ah - 14 - cTargetH;
+          ctx.save();
+          ctx.globalCompositeOperation = 'multiply';
+          ctx.drawImage(fCouple, cX, cY, cTargetW, cTargetH);
+          ctx.restore();
+        }
+        ctx.restore();
+
+        // Crisp double gold arch outline + top 8-point finial star
+        drawArchBorderAndFinial(ctx, ax, ay, aw, ah, sRatio);
+
+        // LEFT Column: Perfectly Centered Vertically (y=72..558, exact symmetry inside frame!)
+        var colX = 398;
+        ctx.textAlign = 'center';
+        ctx.direction = 'rtl';
+
+        // 1. Refined Guest Greeting Plaque (auto-scales smoothly for long names!)
+        var gFont = 27;
+        ctx.font = '700 ' + gFont + 'px Amiri, serif';
+        var gW = ctx.measureText(guestFullName).width;
+        while (gW > 460 && gFont > 19) {
+          gFont -= 1.5;
+          ctx.font = '700 ' + gFont + 'px Amiri, serif';
+          gW = ctx.measureText(guestFullName).width;
+        }
+        var plaqueW = Math.max(360, Math.min(520, Math.ceil(gW + 84)));
+        var plaqueH = 68;
+        var plaqueX = Math.round(colX - plaqueW / 2);
+        var plaqueY = 74;
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(74, 44, 29, 0.045)';
+        ctx.shadowBlur = 12;
+        ctx.shadowOffsetY = 4;
+        drawRoundedRect(ctx, plaqueX, plaqueY, plaqueW, plaqueH, 12);
+        ctx.fillStyle = 'rgba(253, 250, 245, 0.98)';
+        ctx.fill();
+        ctx.restore();
+
+        drawRoundedRect(ctx, plaqueX, plaqueY, plaqueW, plaqueH, 12);
+        ctx.lineWidth = 1.3;
+        ctx.strokeStyle = 'rgba(182, 138, 58, 0.65)';
+        ctx.stroke();
+
+        drawRoundedRect(ctx, plaqueX + 5, plaqueY + 5, plaqueW - 10, plaqueH - 10, 8);
+        ctx.lineWidth = 0.7;
+        ctx.strokeStyle = 'rgba(201, 162, 77, 0.35)';
+        ctx.stroke();
+
+        drawDiamond(ctx, plaqueX, plaqueY + plaqueH / 2, 4.5, 4.5, '#B68A3A');
+        drawDiamond(ctx, plaqueX + plaqueW, plaqueY + plaqueH / 2, 4.5, 4.5, '#B68A3A');
+
+        ctx.fillStyle = '#6B5349';
+        ctx.font = '400 16px Amiri, serif';
+        ctx.fillText('دعوة خاصة إلى', colX, plaqueY + 25);
+
+        ctx.fillStyle = '#5B0D16';
+        ctx.font = '700 ' + gFont + 'px Amiri, serif';
+        ctx.fillText(guestFullName, colX, plaqueY + 55);
+
+        // 2. Invitation Header
+        ctx.fillStyle = '#564241';
+        ctx.font = '400 29px Lateef, Amiri, serif';
+        ctx.fillText('نتشرف بدعوتكم لحضور عقد قران', colX, 184);
+
+        // 3. Couple Names & Fathers (Mathematically centered pairs, balanced baselines!)
+        var pairOffset = 128;
+        var nameSize = 74;
+        ctx.font = '400 ' + nameSize + 'px "Aref Ruqaa", Amiri, serif';
+        while (Math.max(ctx.measureText('شريف').width, ctx.measureText('آلاء').width) > 195 && nameSize > 52) {
+          nameSize -= 2;
+          ctx.font = '400 ' + nameSize + 'px "Aref Ruqaa", Amiri, serif';
+        }
+        ctx.fillStyle = '#5B0D16';
+        ctx.fillText('شريف', colX + pairOffset, 266);
+        ctx.fillText('آلاء', colX - pairOffset, 268); // +2px optical balance against tall آ madda
+
+        ctx.fillStyle = '#9A6F26';
+        ctx.font = '400 42px "Aref Ruqaa", Amiri, serif';
+        ctx.fillText('و', colX - 10, 262);
+
+        ctx.fillStyle = '#5C4337';
+        ctx.font = '400 27px Lateef, Amiri, serif';
+        ctx.fillText('محمد سليمان', colX + pairOffset, 314);
+        ctx.fillText('السيد شلبي', colX - pairOffset, 314);
+
+        // 4. Tapered Gold Divider with Crisp 4-Point Star
+        var dy = 352;
+        ctx.save();
+        var lGrad = ctx.createLinearGradient(colX - 220, dy, colX - 18, dy);
+        lGrad.addColorStop(0, 'rgba(182, 138, 58, 0)');
+        lGrad.addColorStop(1, 'rgba(154, 111, 38, 0.86)');
+        ctx.strokeStyle = lGrad; ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.moveTo(colX - 220, dy); ctx.lineTo(colX - 18, dy); ctx.stroke();
+
+        var rGrad = ctx.createLinearGradient(colX + 18, dy, colX + 220, dy);
+        rGrad.addColorStop(0, 'rgba(154, 111, 38, 0.86)');
+        rGrad.addColorStop(1, 'rgba(182, 138, 58, 0)');
+        ctx.strokeStyle = rGrad;
+        ctx.beginPath(); ctx.moveTo(colX + 18, dy); ctx.lineTo(colX + 220, dy); ctx.stroke();
+
+        ctx.strokeStyle = '#9A6F26'; ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.moveTo(colX, dy - 7); ctx.lineTo(colX + 2.2, dy - 2.2);
+        ctx.lineTo(colX + 7, dy); ctx.lineTo(colX + 2.2, dy + 2.2);
+        ctx.lineTo(colX, dy + 7); ctx.lineTo(colX - 2.2, dy + 2.2);
+        ctx.lineTo(colX - 7, dy); ctx.lineTo(colX - 2.2, dy - 2.2);
+        ctx.closePath(); ctx.stroke();
+        ctx.restore();
+
+        // 5. Date & Time (Clean Arabic editorial hierarchy matching whatsapp-preview-v2.jpg)
+        ctx.fillStyle = '#5B0D16';
+        ctx.font = '700 32px Amiri, serif';
+        ctx.fillText('الثلاثاء  •  ١٩ يناير ٢٠٢٧', colX, 408);
+
+        ctx.fillStyle = '#564241';
+        ctx.font = '400 24px Amiri, serif';
+        ctx.fillText('١١ شعبان ١٤٤٨ هـ  •  عقب صلاة العشاء', colX, 452);
+
+        // 6. Refined Double-Gold Stationery Venue Pill (clear of bottom-left rose!)
+        var pillW = 424;
+        var pillH = 58;
+        var pillX = Math.round(colX - pillW / 2);
+        var pillY = 486;
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(74, 44, 29, 0.05)';
+        ctx.shadowBlur = 12;
+        ctx.shadowOffsetY = 4;
+        drawRoundedRect(ctx, pillX, pillY, pillW, pillH, pillH / 2);
+        ctx.fillStyle = 'rgba(253, 250, 245, 0.98)';
+        ctx.fill();
+        ctx.restore();
+
+        drawRoundedRect(ctx, pillX, pillY, pillW, pillH, pillH / 2);
+        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = 'rgba(182, 138, 58, 0.68)';
+        ctx.stroke();
+
+        drawRoundedRect(ctx, pillX + 5, pillY + 5, pillW - 10, pillH - 10, (pillH - 10) / 2);
+        ctx.lineWidth = 0.7;
+        ctx.strokeStyle = 'rgba(201, 162, 77, 0.34)';
+        ctx.stroke();
+
+        drawDiamond(ctx, pillX, pillY + pillH / 2, 4.2, 4.2, '#B68A3A');
+        drawDiamond(ctx, pillX + pillW, pillY + pillH / 2, 4.2, 4.2, '#B68A3A');
+
+        ctx.fillStyle = '#5B0D16';
+        ctx.font = '700 24px Amiri, serif';
+        ctx.fillText('مسجد فريد خميس  •  العاشر من رمضان', colX, pillY + 38);
+      }
+
       async function renderInvitationCanvas(guestFullName) {
         if (document.fonts && document.fonts.ready) {
           await document.fonts.ready;
         }
-        var isStory = currentFormat === 'story';
-        var W = 1080;
-        var H = isStory ? 1920 : 1350;
+        var W = currentFormat === 'og' ? 1200 : 1080;
+        var H = currentFormat === 'og' ? 630 : (currentFormat === 'story' ? 1920 : 1350);
         exportCanvas.width = W;
         exportCanvas.height = H;
         var ctx = exportCanvas.getContext('2d');
@@ -1457,10 +1763,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           roseCorner: results[4]
         };
 
-        if (isStory) {
+        if (currentFormat === 'story') {
           drawStoryLayout(ctx, assets, guestFullName);
-        } else {
+        } else if (currentFormat === 'wa') {
           drawWhatsAppChatLayout(ctx, assets, guestFullName);
+        } else {
+          drawHorizontalOgLayout(ctx, assets, guestFullName);
         }
         return exportCanvas;
       }
